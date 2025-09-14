@@ -1,0 +1,233 @@
+Metadata-Version: 2.4
+Name: mllmchem
+Version: 0.1.0
+Summary: A machine learning framework for chemistry
+Home-page: https://github.com/yourusername/mllmchem
+Author: Your Name
+Author-email: your.email@example.com
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Topic :: Scientific/Engineering :: Chemistry
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: datasets
+Requires-Dist: absl-py>=2.2.1
+Requires-Dist: accelerate>=1.5.2
+Requires-Dist: aiohappyeyeballs>=2.6.1
+Requires-Dist: aiohttp>=3.11.14
+Requires-Dist: aiosignal>=1.3.1
+Requires-Dist: async-timeout>=5.0.1
+Requires-Dist: attrs>=25.3.0
+Requires-Dist: beautifulsoup4>=4.13.3
+Requires-Dist: certifi>=2025.1.31
+Requires-Dist: charset-normalizer>=3.4.1
+Requires-Dist: click>=8.1.8
+Requires-Dist: colorama>=0.4.6
+Requires-Dist: contourpy>=1.3.1
+Requires-Dist: cycler>=0.12.1
+Requires-Dist: deepsmiles>=1.0.1
+Requires-Dist: dill>=0.3.8
+Requires-Dist: evaluate>=0.4.3
+Requires-Dist: filelock>=3.18.0
+Requires-Dist: fonttools>=4.56.0
+Requires-Dist: frozenlist>=1.5.0
+Requires-Dist: fsspec>=2024.12.0
+Requires-Dist: huggingface-hub>=0.29.3
+Requires-Dist: idna>=3.10
+Requires-Dist: Jinja2>=3.1.6
+Requires-Dist: joblib<1.4.0,>=1.2.0
+Requires-Dist: kiwisolver>=1.4.8
+Requires-Dist: lxml>=5.3.1
+Requires-Dist: MarkupSafe>=3.0.2
+Requires-Dist: matplotlib<3.8.0,>=3.7.0
+Requires-Dist: mpmath>=1.3.0
+Requires-Dist: multidict>=6.2.0
+Requires-Dist: multiprocess>=0.70.16
+Requires-Dist: networkx>=3.4.2
+Requires-Dist: nltk>=3.9.1
+Requires-Dist: numpy>=1.26.4
+Requires-Dist: packaging>=24.2
+Requires-Dist: pandas<2.2.0,>=1.1.0
+Requires-Dist: pillow>=11.1.0
+Requires-Dist: portalocker>=3.1.1
+Requires-Dist: propcache>=0.3.1
+Requires-Dist: psutil>=7.0.0
+Requires-Dist: pyarrow>=19.0.1
+Requires-Dist: pyparsing>=3.2.3
+Requires-Dist: python-dateutil>=2.9.0
+Requires-Dist: pytz>=2025.2
+Requires-Dist: pywin32>=310
+Requires-Dist: PyYAML>=6.0.2
+Requires-Dist: rdkit-pypi>=2022.9.5
+Requires-Dist: regex>=2024.11.6
+Requires-Dist: requests>=2.32.3
+Requires-Dist: rouge_score>=0.1.2
+Requires-Dist: sacrebleu>=2.5.1
+Requires-Dist: sacremoses>=0.1.1
+Requires-Dist: safetensors>=0.5.3
+Requires-Dist: sentencepiece>=0.2.0
+Requires-Dist: six>=1.17.0
+Requires-Dist: soupsieve>=2.6
+Requires-Dist: sympy>=1.13.1
+Requires-Dist: tabulate>=0.9.0
+Requires-Dist: tokenizers>=0.21.1
+Requires-Dist: torch>=2.6.0
+Requires-Dist: tqdm>=4.67.1
+Requires-Dist: transformers>=4.50.1
+Requires-Dist: typing_extensions>=4.13.0
+Requires-Dist: tzdata>=2025.2
+Requires-Dist: urllib3>=2.3.0
+Requires-Dist: xxhash>=3.5.0
+Requires-Dist: yarl>=1.18.3
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+Requires-Dist: black>=22.0; extra == "dev"
+Requires-Dist: isort>=5.0; extra == "dev"
+Requires-Dist: flake8>=4.0; extra == "dev"
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# Build-Dataset Cleaner & Generator
+
+This repository includes `utils/build_dataset_clean.py`, a cleaned-up, parameterised replacement for the original `utils/build_dataset.py`.  It produces image-prompt pairs for a variety of molecule–chemistry tasks (OCSR, FRP …​) while letting you control **all** key generation settings from the command line.
+
+---
+## 1 . Prerequisites
+
+1. Python ≥ 3.8
+2. Project dependencies already installed (the script relies on your existing project modules):
+   * `tqdm`, `selfies`, `datasets`, plus anything in `utils/` such as `gen_images.py`
+3. A working RDKit installation (or other backend expected by `gen_images.py`).
+
+---
+## 2 . Basic Usage
+
+```
+python utils/build_dataset_clean.py \
+    --mol_size 640 \
+    --bond_line_width 3.0 \
+    --padding 0.05 \
+    --additional_info True \
+    --seq_info True \
+    --task_name OCSR10_MDG10_FRP10_RT10_RP10_PP10 \
+    --image_path ./datasets/trainingset/images \
+    --train_dir ./datasets/trainingset/trainingset \
+    --num_lines 10000
+```
+
+The script will:
+* Append a timestamp to the given prefix (e.g. `OCSR10_MDG10_…​_PP10_<YYYYMMDDHHMMSS>`).
+* Create two directories:
+  * `<image_path>/<task_name_full>/` – rendered images.
+  * `<train_dir>/<task_name_full>/` – a single JSON file `{task_name_full}.json` containing prompts/answers.
+
+---
+## 3 . Parameter Reference
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--mol_size` | `640` | Image size in pixels (square). `(mol_size, mol_size)` passed to RDKit drawer.
+| `--bond_line_width` | `3.0` | Thickness of bond lines.
+| `--padding` | `0.05` | Relative whitespace around a molecule.
+| `--additional_info` | `True` | Whether `img_gen` embeds extra metadata in prompts.
+| `--seq_info` | `True` | Forwarded to `img_gen` to include sequential-rendering information.
+| `--task_name` | `OCSR10_MDG10_FRP10_RT10_RP10_PP10` | **Prefix** for dataset name; timestamp appended automatically.
+| `--image_path` | `./datasets/trainingset/images` | Base directory for images (script appends the task name).
+| `--train_dir` | `./datasets/trainingset/trainingset` | Base directory for JSON prompt files (task name appended).
+| `--tasks` | *(all six tasks)* | Comma-separated list of tasks to generate; skip any by omitting them.
+| `--num_lines` | `10000` | Maximum samples per task (see below for per-task overrides).
+
+### Per-task `--num_lines` overrides
+*Pass a single integer* → applies to **all** tasks.
+
+```
+--num_lines 5000       # 5 000 samples for every task
+```
+
+*Pass comma-separated `TASK=INT` pairs* → sets individual limits; unspecified tasks fall back to the default (`10000`).
+
+```
+--num_lines OCSR=8000,retrosynthesis=2000,property_prediction=100
+```
+
+Task identifiers correspond exactly to the names accepted in `--tasks`.
+
+---
+## 4 . Examples
+
+### 4.1 OCSR only, smaller sample
+```
+python utils/build_dataset_clean.py \
+    --tasks OCSR \
+    --num_lines 2000 \
+    --task_name OCSR_experiment
+```
+
+### 4.2 Custom rendering style & per-task limits
+```
+python utils/build_dataset_clean.py \
+    --mol_size 512 \
+    --bond_line_width 2.0 \
+    --padding 0.02 \
+    --tasks OCSR,forward_reaction_prediction,retrosynthesis \
+    --num_lines OCSR=10000,forward_reaction_prediction=5000,retrosynthesis=3000 \
+    --task_name mySuite
+```
+
+---
+## 5 . Output Structure
+
+```
+<image_path>/<task_name_full>/
+    1.png
+    2.png
+    …
+
+<train_dir>/<task_name_full>/
+    <task_name_full>.json   # combined prompt/answer list
+```
+
+Each JSON entry contains:
+
+```jsonc
+{
+  "id": 123,
+  "smile": "CCO",
+  "selfies": "[C][C][O]",
+  "prompt": "<image> …",
+  "answer": "…"
+}
+```
+*(fields depend on task but follow the original dataset structure)*
+
+---
+## 6 . Extending the Script
+
+The refactor keeps the original logic intact, so you can:
+1. Add new CLI flags – simply extend `argparse` and forward them to `image_gen`.
+2. Plug in new tasks – drop additional `elif task == "…":` blocks inside `image_gen`.
+
+---
+## 7 . Troubleshooting
+
+* **Missing dependencies** – ensure the same libraries required by `utils/build_dataset.py` are installed.
+* **RDKit drawing errors** – verify your RDKit‐Qt / Cairo backend supports the chosen `mol_size` and `bond_line_width`.
+* **Long runtimes** – reduce `--num_lines` or run task subsets with `--tasks`.
+
+---
+Happy dataset building! 🚀

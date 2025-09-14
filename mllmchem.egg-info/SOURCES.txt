@@ -1,0 +1,7 @@
+README.md
+setup.py
+mllmchem.egg-info/PKG-INFO
+mllmchem.egg-info/SOURCES.txt
+mllmchem.egg-info/dependency_links.txt
+mllmchem.egg-info/requires.txt
+mllmchem.egg-info/top_level.txt
